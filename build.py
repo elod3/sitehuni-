@@ -41,6 +41,11 @@ PAGES = {
         "desc": "Plimbă-te prin modelul 3D al ansamblului Arcadian Residence: parter, scară și mansardă, cu mobila din proiect. WASD și mouse, sau degetele pe telefon.",
         "page": "tur", "nav": "tur", "bar": "dark",
     },
+    "preturi.html": {
+        "title": "Prețuri — Arcadian Residence",
+        "desc": "Prețuri la cerere, în funcție de nevoi, pentru apartamentele Arcadian Residence. Opțiuni: design interior, casă inteligentă, mobilată, la cheie, întreținere.",
+        "page": "preturi", "nav": "preturi", "bar": "light",
+    },
     "contact.html": {
         "title": "Rezervare — Arcadian Residence",
         "desc": "Rezervă-ți apartamentul în Arcadian Residence. Tur virtual 3D cu echipa de vânzări: 0770 916 916, arcadianresidence@gmail.com.",
@@ -53,7 +58,8 @@ NAV = [
     ("tip-1", "tip-1.html", "Tip 1 · 71,3 m²", "02"),
     ("tip-2", "tip-2.html", "Tip 2 · 122,26 m²", "03"),
     ("tur", "tur.html", "Tur 3D", "04"),
-    ("contact", "contact.html", "Rezervare", "05"),
+    ("preturi", "preturi.html", "Prețuri", "05"),
+    ("contact", "contact.html", "Rezervare", "06"),
 ]
 
 

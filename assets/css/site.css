@@ -204,6 +204,24 @@ h2 { font-size: clamp(2.2rem, 1.3rem + 3.6vw, 4.6rem); max-width: 16ch; text-wra
 .spec__table ul { list-style: none; margin: 0; padding: 0; }
 .spec__table li { padding: .3rem 0; border-bottom: 1px solid var(--linie); }
 .spec__table li:last-child { border-bottom: 0; }
+.spec__note { grid-column: 2; margin: 0; max-width: 52ch; font-size: .85rem; color: var(--grafit); }
+
+/* ---------- prețuri ---------- */
+.pret + .pret { padding-top: clamp(4rem, 8vw, 7rem); }
+.pret__table th { width: 22%; }
+.pret__table th a { text-decoration: none; }
+.pret__table th a:hover { color: var(--verde); }
+.pret__table td { vertical-align: baseline; }
+.pret__m2 { width: 30%; font-variant-numeric: tabular-nums; color: var(--grafit); }
+.pret__val { text-align: right; font: 560 1.45rem/1.05 var(--display); font-stretch: 62%; }
+.pret__soon th, .pret__soon .pret__val { color: var(--grafit); }
+.pret__soon .pret__val { font-style: italic; }
+.pret__opts { list-style: none; margin: 0; padding: 0; counter-reset: opt; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 6vw, 6rem); border-top: 1px solid var(--linie-tare); }
+.pret__opts li { counter-increment: opt; display: flex; align-items: baseline; gap: 1.2rem; padding: 1.1rem 0; border-bottom: 1px solid var(--linie); font: 560 clamp(1.45rem, 1rem + 1.4vw, 2.1rem)/1.05 var(--display); font-stretch: 62%; }
+.pret__opts li::before { content: counter(opt, decimal-leading-zero); font: 500 .78rem/1 var(--text); font-stretch: 100%; color: var(--grafit); font-variant-numeric: tabular-nums; min-width: 1.6rem; }
+@media (max-width: 700px) {
+  .pret__opts { grid-template-columns: 1fr; }
+}
 
 /* A.03 apartamente */
 .apt__head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; }
@@ -320,6 +338,10 @@ h2 { font-size: clamp(2.2rem, 1.3rem + 3.6vw, 4.6rem); max-width: 16ch; text-wra
   .spec__table th { display: block; width: auto; padding-bottom: .4rem; }
   .spec__table td { display: block; padding-top: 0; }
   .spec__table tr { display: block; }
+  .spec__note { grid-column: auto; }
+  .pret__table tr { display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+  .pret__table th { grid-column: 1 / -1; }
+  .pret__table td { display: block; padding-bottom: 1.2rem; }
   .mark { width: 1.5rem; height: 1.5rem; font-size: .66rem; }
   .cota__label { font-size: .72rem; }
   .cota__label em { font-size: .66rem; }
