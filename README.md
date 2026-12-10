@@ -38,7 +38,7 @@ Paginile se generează din `src/` cu `python3 build.py`. Nu edita direct fișier
 
 ## Tur 3D (`tur.html`)
 
-- Modelul vine din IFC-ul ArchiCAD (`Locuințe colective.ifc`), convertit cu `~/Projects/arcadian-3d/tools/build_tour.py` (ifcopenshell) și comprimat cu `gltf-transform meshopt`: 48 MB → 9,3 MB în `assets/3d/arcadian.glb`.
+- Modelul vine din IFC-ul ArchiCAD (`Locuințe colective Mureș V2.ifc`, versiunea din 8 decembrie 2026, cu apartamentele mici la mansardă), convertit cu `~/Projects/arcadian-3d/tools/build_tour.py` (ifcopenshell) și comprimat cu `gltf-transform meshopt`: 66,7 MB → 9,7 MB în `assets/3d/arcadian.glb`.
 - Foile de ușă sunt separate de tocuri la conversie (balamaua e pe muchia opusă mânerului) și se rotesc în shader când te apropii, departe de tine. Datele sunt în `assets/3d/doors.json`.
 - Texturile sunt ambientCG (CC0), proiectate triplanar, fără UV-uri. Planurile din colț sunt randate din același model cu Blender (`tools/plan2.py`); `assets/3d/plan.json` ține limitele lor și punctele de pornire.
 - Coliziunea: un singur BVH (three-mesh-bvh) din toată geometria statică; capsula pornește de la 38 cm, ca treptele să se urce singure.
