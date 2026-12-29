@@ -1,4 +1,4 @@
-**Live: https://elod3.github.io/sitehuni-/** · tur 3D: https://elod3.github.io/sitehuni-/tur.html
+**Live: https://arcadianresidence.ro** · tur 3D: https://arcadianresidence.ro/tur
 
 # Arcadian Residence — site de prezentare
 

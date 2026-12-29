@@ -11,9 +11,9 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
 
-# Adresa publică (canonical, og:url, og:image). Când DNS-ul pentru arcadianresidence.ro
-# trimite spre GitHub Pages, devine "https://www.arcadianresidence.ro/" și se adaugă fișierul CNAME.
-SITE = "https://elod3.github.io/sitehuni-/"
+# Adresa publică (canonical, og:url, og:image). Domeniul e legat de proiectul Cloudflare Pages
+# `arcadian-residence` (arhivă încărcată din panou). GitHub Pages rămâne copie, cu canonical spre domeniu.
+SITE = "https://arcadianresidence.ro/"
 
 PAGES = {
     "index.html": {
