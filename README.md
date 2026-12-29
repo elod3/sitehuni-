@@ -29,7 +29,7 @@ Deschide `index.html` sau servește folderul: `python3 -m http.server`.
 Paginile se generează din `src/` cu `python3 build.py`. Nu edita direct fișierele `.html` din rădăcină.
 
 - `src/partials/`: `layout.html` (head, bara de sus, meniu, cortină, footer), `loader.html`, `cta.html`.
-- `src/pages/`: conținutul fiecărei pagini (`index`, `ansamblu`, `tip-1`, `tip-2`, `contact`).
+- `src/pages/`: conținutul fiecărei pagini (`index`, `ansamblu`, `tip-1`, `tip-2`, `tip-3`, `contact`).
 - `assets/css/site.css`, `assets/js/site.js`: stilul și interacțiunile. Datele apartamentelor sunt în `APT`.
 - `assets/vendor/`: GSAP 3.15 + ScrollTrigger, Lenis, vendorizate local.
 - `assets/fonts/`: Archivo și Montserrat, variabile, subseturi latin și latin-ext.

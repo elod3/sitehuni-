@@ -18,7 +18,7 @@ SITE = "https://elod3.github.io/sitehuni-/"
 PAGES = {
     "index.html": {
         "title": "Arcadian Residence — apartamente nZEB în Ceuașu de Câmpie, Mureș",
-        "desc": "Ansamblu rezidențial P+1E în Ceuașu de Câmpie, la 15 minute de Târgu Mureș. Apartamente de 71,3 m² și 122,26 m², standard nZEB, 40% spații verzi.",
+        "desc": "Ansamblu rezidențial P+1E în Ceuașu de Câmpie, la 15 minute de Târgu Mureș. Apartamente de 30,11 m², 71,3 m² și 122,26 m², standard nZEB, 40% spații verzi.",
         "page": "home", "nav": None, "bar": "dark",
     },
     "ansamblu.html": {
@@ -35,6 +35,11 @@ PAGES = {
         "title": "Apartament Tip 2 · 122,26 m² — Arcadian Residence",
         "desc": "Apartament de 4 camere, 122,26 m², balcon de 8,43 m², două dormitoare, birou și două băi. Plan interactiv cu suprafețele pe încăperi.",
         "page": "apt", "type": "t2", "nav": "tip-2", "bar": "light",
+    },
+    "tip-3.html": {
+        "title": "Garsonieră Tip 3 · 30,11 m² — Arcadian Residence",
+        "desc": "Garsonieră de 30,11 m² la mansardă, cu bucătărie, loc de dormit separat de living, luminator și baie de 4,45 m². Plan interactiv.",
+        "page": "apt", "type": "t3", "nav": "tip-3", "bar": "light",
     },
     "tur.html": {
         "title": "Tur 3D prin clădire — Arcadian Residence",
@@ -57,9 +62,10 @@ NAV = [
     ("ansamblu", "ansamblu.html", "Ansamblul", "01"),
     ("tip-1", "tip-1.html", "Tip 1 · 71,3 m²", "02"),
     ("tip-2", "tip-2.html", "Tip 2 · 122,26 m²", "03"),
-    ("tur", "tur.html", "Tur 3D", "04"),
-    ("preturi", "preturi.html", "Prețuri", "05"),
-    ("contact", "contact.html", "Rezervare", "06"),
+    ("tip-3", "tip-3.html", "Tip 3 · 30,11 m²", "04"),
+    ("tur", "tur.html", "Tur 3D", "05"),
+    ("preturi", "preturi.html", "Prețuri", "06"),
+    ("contact", "contact.html", "Rezervare", "07"),
 ]
 
 

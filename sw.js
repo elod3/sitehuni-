@@ -1,7 +1,7 @@
 /* Generat de build.py. Pozele, fonturile, bibliotecile și modelul 3D stau în cache pe dispozitiv
    (GitHub Pages le dă doar 10 minute); HTML, CSS și JS vin mereu de pe server.
    Versiunea se schimbă când se schimbă orice fișier din folderele de mai jos, iar cache-ul vechi se șterge. */
-const CACHE = 'arc-8ea230d8fb';
+const CACHE = 'arc-6ae7f1a8e9';
 const HEAVY = /\/assets\/(img|fonts|vendor|3d)\//;
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(

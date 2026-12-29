@@ -50,6 +50,19 @@
         ['t2-baie', 'Baie cu duș walk-in', 2572, 1520, [9, 10]],
       ],
     },
+    // garsoniera din planșa mansardei, revizia 4 (23 nov): arhitectul cotează doar baia și totalul
+    t3: {
+      name: 'Tip 3', w: 1188, h: 2790, total: '30,11', door: [66, 97],
+      desc: 'O garsonieră de 30,11 m² la mansardă. Patul stă în spatele unui corp de mobilier, separat de living. Bucătăria și masa sunt pe peretele opus, iar fereastra ocupă aproape toată fața camerei.',
+      extra: 'Luminatorul din tavan e desenat pe plan cu linie întreruptă. Livingul, bucătăria, locul de dormit și holul formează un singur spațiu, de aceea nu au suprafețe separate.',
+      rooms: [
+        ['Living', '', [8.9, 4.2, 84.7, 23.7]],
+        ['Loc de dormit', '', [8.9, 35.2, 43.4, 33.0]],
+        ['Bucătărie și masă', '', [72.6, 28.4, 21.0, 39.9]],
+        ['Baie', '4,45', [8.9, 69.7, 39.7, 24.6]],
+        ['Hol cu dulap', '', [52.4, 69.7, 41.2, 24.6]],
+      ],
+    },
   };
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -203,7 +216,7 @@
     }));
   }
 
-  /* ================= plan interactiv (paginile Tip 1 / Tip 2) ================= */
+  /* ================= plan interactiv (paginile Tip 1 / 2 / 3) ================= */
   function initPlan(a) {
     const stage = $('#plan-stage'), img = $('#plan-img'), zones = $('#plan-zones'), marks = $('#plan-marks'), body = $('#rooms-body');
     stage.style.setProperty('--ar', (a.w / a.h).toFixed(3));
@@ -212,9 +225,9 @@
     $('#rooms-total').textContent = a.total + ' m²';
     zones.innerHTML = a.rooms.map(([, , [x, y, w, h]]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('');
     marks.innerHTML = a.rooms.map(([n, m2, [x, y, w, h]], i) =>
-      `<button class="mark" type="button" style="left:${x + w / 2}%;top:${y + h / 2}%" aria-label="${n}, ${m2} m²">${i + 1}</button>`).join('');
+      `<button class="mark" type="button" style="left:${x + w / 2}%;top:${y + h / 2}%" aria-label="${m2 ? `${n}, ${m2} m²` : n}">${i + 1}</button>`).join('');
     body.innerHTML = a.rooms.map(([n, m2], i) =>
-      `<tr tabindex="0"><td>${String(i + 1).padStart(2, '0')}</td><td>${n}</td><td class="num">${m2}</td></tr>`).join('');
+      `<tr tabindex="0"><td>${String(i + 1).padStart(2, '0')}</td><td>${n}</td><td class="num">${m2 || '–'}</td></tr>`).join('');
 
     let pinned = null;
     const light = i => {
@@ -303,13 +316,14 @@
     const tl = gsap.timeline({ onComplete: () => html.classList.remove('js-motion') });
     // la prima intrare (is-cold) textul îl animă CSS-ul, iar poza rămâne la vedere de la primul
     // cadru (e LCP-ul paginii); storul care se ridică rămâne pentru intrarea după cortină
-    if (html.classList.contains('is-cold')) tl.fromTo(img, { scale: 1.06 }, { scale: 1, duration: 1.6, ease: 'power2.out' }, 0);
-    else tl
-      .fromTo($('.phead__title', head), { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .9, ease: 'power3.out' }, .1)
-      .to([$('.sheet', head), $('.phead__lede', head)], { opacity: 1, duration: .6, stagger: .1 }, .35)
-      .fromTo($('.phead__img', head), { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.3, ease: 'power3.inOut' }, .2)
+    if (html.classList.contains('is-cold')) img && tl.fromTo(img, { scale: 1.06 }, { scale: 1, duration: 1.6, ease: 'power2.out' }, 0);
+    else {
+      tl.fromTo($('.phead__title', head), { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .9, ease: 'power3.out' }, .1)
+      .to([$('.sheet', head), $('.phead__lede', head)], { opacity: 1, duration: .6, stagger: .1 }, .35);
+      if (img) tl.fromTo($('.phead__img', head), { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.3, ease: 'power3.inOut' }, .2)
       .fromTo(img, { scale: 1.12 }, { scale: 1, duration: 1.8, ease: 'power2.out' }, .2);
-    gsap.fromTo(img, { yPercent: 0 }, { yPercent: -12, ease: 'none', scrollTrigger: { trigger: head, start: 'top top', end: 'bottom top', scrub: true } });
+    }
+    if (img) gsap.fromTo(img, { yPercent: 0 }, { yPercent: -12, ease: 'none', scrollTrigger: { trigger: head, start: 'top top', end: 'bottom top', scrub: true } });
   }
 
   function cotaIn() {
@@ -377,7 +391,7 @@
     addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
   const apt = APT[document.body.dataset.type];
-  if (apt) { initPlan(apt); initTour(apt); }
+  if (apt) { initPlan(apt); if (apt.photos) initTour(apt); }
 
   if (!motion) {
     html.classList.remove('js-motion', 'is-loading', 'is-arriving');
